@@ -59,7 +59,7 @@ global:
     # -- If defined, a repository applied to all Argo CD deployments
     repository: quay.io/argoproj/argocd
     # -- Overrides the global Argo CD image tag whose default is the chart appVersion
-    tag: "@sha256:350d3cd7f4639180a4b39cb64858424cf6be7a8fd62743958f16ca2457a4eab0"
+    tag: "@sha256:ce7469262952b5d4ffa172e3b5cb478d1b1a4b9d9659646096f30fbeddc6f4e2"
     # -- If defined, a imagePullPolicy applied to all Argo CD deployments
     imagePullPolicy: IfNotPresent
 
