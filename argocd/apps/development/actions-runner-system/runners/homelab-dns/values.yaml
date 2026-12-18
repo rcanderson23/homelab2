@@ -19,14 +19,14 @@ template:
               topologyKey: "kubernetes.io/hostname"
     initContainers:
     - name: init-dind-externals
-      image: ghcr.io/actions/actions-runner:latest@sha256:6d0b2d80d80f143f77dcb676e50920100bbb547e39e883454d57f45ab8c31300
+      image: ghcr.io/actions/actions-runner:latest@sha256:c42d2486c3e48af611257202bf1616cceaa916d5b56d5a1c84a5a138d206e84f
       command: ["cp", "-r", "-v", "/home/runner/externals/.", "/home/runner/tmpDir/"]
       volumeMounts:
         - name: dind-externals
           mountPath: /home/runner/tmpDir
     containers:
     - name: runner
-      image: ghcr.io/actions/actions-runner:latest@sha256:6d0b2d80d80f143f77dcb676e50920100bbb547e39e883454d57f45ab8c31300
+      image: ghcr.io/actions/actions-runner:latest@sha256:c42d2486c3e48af611257202bf1616cceaa916d5b56d5a1c84a5a138d206e84f
       command: ["/home/runner/run.sh"]
       env:
         - name: DOCKER_HOST
@@ -40,7 +40,7 @@ template:
         limits:
           cpu: 4
     - name: dind
-      image: docker:dind@sha256:4bbc7223f81db790097c6dea42fb93e05b8fead4f0431fbe6ccaba6e8473201c
+      image: docker:dind@sha256:13e787938caa6db4659ffe840640dddf1c406e2cff139d315df75c3407345ca5
       args:
         - dockerd
         - --host=unix:///var/run/docker.sock
